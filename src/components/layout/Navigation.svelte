@@ -2,7 +2,6 @@
   import { onMount } from 'svelte';
   import closeIcon from '../../icons/close.svg?raw';
   import hamburgerIcon from '../../icons/hamburger.svg?raw';
-  import { minWidth } from '../../styles/breakpoints.mjs';
   import type { NavItem } from '../../types';
   import ThemeSwitch from './ThemeSwitch.svelte';
 
@@ -36,13 +35,6 @@
 
   onMount(() => {
     activeId = location.hash.slice(1);
-
-    const tabletQuery = matchMedia(minWidth('tablet'));
-    const closeMenuOnTablet = (event: MediaQueryListEvent) => {
-      if (event.matches) isMenuOpen = false;
-    };
-    tabletQuery.addEventListener('change', closeMenuOnTablet);
-
     let scrollTimeout: ReturnType<typeof setTimeout>;
     const resumeTrackingAfterScroll = () => {
       clearTimeout(scrollTimeout);
@@ -82,7 +74,6 @@
       observer.disconnect();
       clearTimeout(scrollTimeout);
       document.removeEventListener('scroll', resumeTrackingAfterScroll);
-      tabletQuery.removeEventListener('change', closeMenuOnTablet);
     };
   });
 </script>
