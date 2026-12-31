@@ -2,7 +2,7 @@
 startDate: '2017-03-01'
 endDate: '2018-02-01'
 name: 'Homo Digitalis'
-picture: ./Homo Digitalis.jpg
+picture: ./homo-digitalis.jpg
 company: 'Bayerischer Rundfunk'
 links: [
  {type: "external", link: https://www.arte.tv/sites/presse/pressemitteilungen/launch-des-zukunftsprojekts-homo-digitalis/}

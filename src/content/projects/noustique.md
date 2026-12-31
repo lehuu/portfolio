@@ -2,7 +2,7 @@
 startDate: '2016-10-15'
 endDate: '2017-02-28'
 name: 'Noustique'
-picture: ./Noustique.jpg
+picture: ./noustique.jpg
 company: 'TUM & BSH'
 techstack: ['Swift', 'iOS', 'Spring']
 ---

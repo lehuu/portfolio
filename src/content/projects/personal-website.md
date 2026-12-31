@@ -2,7 +2,7 @@
 startDate: '2022-02-01'
 endDate: '2022-05-01'
 name: 'Personal Website'
-picture: ./Personal Website.jpg
+picture: ./personal-website.jpg
 links: [
  {type: "external", link: https://bytecruncher.com/},
  {type: "github", link: https://github.com/lehuu/portfolio/}
