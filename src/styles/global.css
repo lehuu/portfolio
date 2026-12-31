@@ -7,9 +7,11 @@
   --overlay: hsla(0, 0%, 0%, 0.4);
   --border-bold: hsl(0, 0%, 78%);
   --border-regular: hsla(0, 0%, 78%, 0.5);
-  --theme-switch-bg: hsla(0, 0%, 87%, 0.75);
-  --theme-switch-icon: #ffaa00;
-  --theme-switch-hover-bg: hsla(0, 0%, 80%, 0.75);
+  /* Theme toggle: blue sky with the sun by day, slate night sky with the moon by night */
+  --toggle-track: rgba(44, 145, 246, 0.8);
+  --toggle-knob: #ffffff;
+  --toggle-icon: #ffaa00;
+  --toggle-border: hsla(0, 0%, 0%, 0.15);
 
   --space-xs: 8px;
   --space-s: 12px;
@@ -33,6 +35,8 @@
 
   --content-width: 970px;
   --main-width: 1050px;
+  /* Fixed header, including its bottom border */
+  --header-height: 62px;
   --theme-transition-time: 0.25s;
 }
 
@@ -43,9 +47,11 @@
   --accent: #74caf9;
   --hover-bg: hsla(0, 0%, 100%, 0.1);
   --overlay: hsla(0, 0%, 0%, 0.6);
-  --theme-switch-bg: hsla(0, 0%, 100%, 0.75);
-  --theme-switch-icon: #3a5d74;
-  --theme-switch-hover-bg: hsla(0, 0%, 85%, 0.75);
+  --toggle-track: #4a7593;
+  --toggle-knob: hsl(0, 0%, 98%);
+  --toggle-icon: #3a5d74;
+  /* The slate track is close to the page color, so a light rim keeps its outline visible */
+  --toggle-border: hsla(0, 0%, 100%, 0.35);
 }
 
 *,

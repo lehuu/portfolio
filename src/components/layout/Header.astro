@@ -3,6 +3,7 @@ import { getEntry } from 'astro:content';
 import { site } from '../../site';
 import type { NavItem } from '../../types';
 import Navigation from './Navigation.svelte';
+import ThemeSwitch from './ThemeSwitch.svelte';
 
 const resume = await getEntry('resume', 'index');
 if (!resume) {
@@ -26,12 +27,18 @@ const navItems: NavItem[] = [
   </nav>
 </header>
 
+<!-- Outside the fixed header so it scrolls away with the page. On mobile the switch is in the slide-in menu. -->
+<div class="desktop-theme-switch">
+  <ThemeSwitch client:idle />
+</div>
+
 <style>
   .header {
     position: fixed;
     top: 0;
     z-index: 500;
     width: 100%;
+    height: var(--header-height);
     display: flex;
     justify-content: center;
     border-bottom: 1px solid var(--border-regular);
@@ -52,7 +59,7 @@ const navItems: NavItem[] = [
     isolation: isolate;
     width: 100%;
     max-width: var(--content-width);
-    padding: var(--space-m) var(--space-l);
+    padding: 0 var(--space-l);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -64,9 +71,23 @@ const navItems: NavItem[] = [
     font-weight: 700;
   }
 
+  .desktop-theme-switch {
+    display: none;
+  }
+
   @media (--tablet) {
     .title-wrapper {
       flex: 1 1 100%;
+    }
+
+    /* Positioned against the top of the page, so it scrolls with the content */
+    .desktop-theme-switch {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      top: calc(var(--header-height) + var(--space-m));
+      left: 50%;
+      transform: translateX(-50%);
     }
   }
 </style>

@@ -114,10 +114,6 @@
   <a class="pill-link resume desktop-resume" href={resumeUrl} target="_blank">Résumé</a>
 </div>
 
-<div class="desktop-theme-switch">
-  <ThemeSwitch />
-</div>
-
 <!-- Pointer-only shortcut; keyboard users close the menu with Escape -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class={['overlay', { open: isMenuOpen }]} onclick={() => (isMenuOpen = false)}></div>
@@ -153,15 +149,8 @@
     justify-content: flex-end;
   }
 
-  .desktop-resume,
-  .desktop-theme-switch {
+  .desktop-resume {
     display: none;
-  }
-
-  .desktop-theme-switch {
-    position: absolute;
-    right: var(--space-l);
-    top: calc(100% + var(--space-m));
   }
 
   /* Hamburger / close button */
@@ -296,8 +285,7 @@
       justify-content: center;
     }
 
-    .desktop-resume,
-    .desktop-theme-switch {
+    .desktop-resume {
       display: block;
     }
 
