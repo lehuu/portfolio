@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import type { ArchiveProject } from '../../types';
+import { minWidth } from '../../styles/breakpoints.mjs';
 import { byMostRecent, extractProjectLink } from '../../utils';
 import SectionContainer from '../SectionContainer.astro';
 import ProjectArchive from './ProjectArchive.svelte';
@@ -19,7 +20,7 @@ const projects: ArchiveProject[] = await Promise.all(
         (await getImage({
           src: data.picture,
           widths: [400, 800],
-          sizes: '(min-width: 768px) 500px, 100vw',
+          sizes: `${minWidth('tablet')} 500px, 100vw`,
         }));
 
       return {

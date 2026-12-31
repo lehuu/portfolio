@@ -12,7 +12,9 @@ const { pictures, links } = intro.data;
 
 const alt = 'Portrait of Phuoc Le';
 const widths = [200, 400, 800];
-const sizes = '(min-width: 667px) 400px, 60vw';
+// Mirrors `width: clamp(100px, 60vw, 400px)` on .portrait: the picture stops growing once 60vw reaches 400px
+const portraitMaxWidth = 400;
+const sizes = `(min-width: ${Math.ceil(portraitMaxWidth / 0.6)}px) ${portraitMaxWidth}px, 60vw`;
 ---
 
 <section class="intro" data-nav-section="">
@@ -182,13 +184,13 @@ const sizes = '(min-width: 667px) 400px, 60vw';
     gap: var(--space-xl);
   }
 
-  @media (min-width: 320px) {
+  @media (--mobile-s) {
     .image-container {
       --ring-size: 12px;
     }
   }
 
-  @media (min-width: 425px) {
+  @media (--mobile-l) {
     .image-container {
       --ring-size: 15px;
     }

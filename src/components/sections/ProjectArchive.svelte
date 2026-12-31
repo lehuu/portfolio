@@ -300,7 +300,7 @@
     font-size: var(--font-size-s);
   }
 
-  @media (min-width: 640px) {
+  @media (--mobile-xl) {
     .from-mobile-xl {
       display: table-cell;
     }
@@ -310,7 +310,7 @@
     }
   }
 
-  @media (min-width: 768px) {
+  @media (--tablet) {
     .from-tablet {
       display: table-cell;
     }

@@ -286,7 +286,7 @@
     font-weight: bold;
   }
 
-  @media (min-width: 768px) {
+  @media (--tablet) {
     .tab-view {
       display: flex;
       gap: var(--space-l);

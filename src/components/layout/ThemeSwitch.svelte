@@ -70,7 +70,7 @@
     transform: rotate(-360deg);
   }
 
-  @media (min-width: 768px) {
+  @media (--tablet) {
     .theme-switch,
     .icon :global(svg) {
       height: var(--font-size-l);
