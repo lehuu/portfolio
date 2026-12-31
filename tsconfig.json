@@ -1,34 +1,21 @@
 {
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "paths": {
-      "@components/*": ["./components/*"],
-      "@components": ["./components"],
-      "@icons/*": ["./icons/*"],
-      "@icons": ["./icons"],
-      "@pages/*": ["./pages/*"],
-      "@pages": ["./pages"],
-      "@styles/*": ["./styles/*"],
-      "@styles": ["./styles"],
-      "@hooks/*": ["./hooks/*"],
-      "@hooks": ["./hooks"],
-      "@utils/*": ["./utils/*"],
-      "@utils": ["./utils"]
-    },
-    "skipLibCheck": true,
-    "allowJs": true,
-    "allowSyntheticDefaultImports": true,
-    "baseUrl": "./src",
-    "jsx": "react",
-    "lib": ["dom", "esnext", "es2015", "es2016", "es2017"],
-    "moduleResolution": "node",
-    "noImplicitAny": false,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "strictFunctionTypes": true,
-    "strictNullChecks": true,
-    "plugins": [{ "name": "typescript-styled-plugin" }],
-    "target": "es2015"
+      "@components/*": ["./src/components/*"],
+      "@components": ["./src/components"],
+      "@icons/*": ["./src/icons/*"],
+      "@icons": ["./src/icons"],
+      "@pages/*": ["./src/pages/*"],
+      "@pages": ["./src/pages"],
+      "@styles/*": ["./src/styles/*"],
+      "@styles": ["./src/styles"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@hooks": ["./src/hooks"],
+      "@utils/*": ["./src/utils/*"],
+      "@utils": ["./src/utils"]
+    }
   },
-  "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules/*", "public/*"]
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["node_modules", "dist"]
 }
