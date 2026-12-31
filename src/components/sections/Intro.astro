@@ -20,7 +20,7 @@ const sizes = '(min-width: 667px) 400px, 60vw';
     <div class="color-ring blur"></div>
     <div class="color-ring outline"></div>
     <div class="portrait">
-      <!-- Only the active theme's picture is displayed, and hidden lazy images are never downloaded -->
+      <!-- Only the active theme's picture loads up front; the other one loads once the page is idle -->
       <Image src={pictures.light} class="portrait-light" {alt} {widths} {sizes} loading="lazy" />
       <Image src={pictures.dark} class="portrait-dark" {alt} {widths} {sizes} loading="lazy" />
     </div>
@@ -34,6 +34,22 @@ const sizes = '(min-width: 667px) 400px, 60vw';
     {links.map((link) => <IconLink type={link.type} link={link.link} size="xl" />)}
   </div>
 </section>
+
+<script>
+  // Rendering the other theme's picture lets the browser fetch it in the background,
+  // so switching themes crossfades instead of waiting for a download
+  const renderBothPortraits = () => document.querySelector('.portrait')?.classList.add('ready');
+  const whenIdle = () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(renderBothPortraits, { timeout: 2000 });
+    } else {
+      setTimeout(renderBothPortraits, 1000);
+    }
+  };
+
+  if (document.readyState === 'complete') whenIdle();
+  else addEventListener('load', whenIdle, { once: true });
+</script>
 
 <style>
   .intro {
@@ -115,21 +131,32 @@ const sizes = '(min-width: 667px) 400px, 60vw';
     mask-image: radial-gradient(white, black);
   }
 
+  /* Inactive picture. Not rendered until the page is idle (.ready), so it
+     does not compete with the first page load. */
   .portrait :global(img) {
-    display: block;
+    position: absolute;
+    inset: 0;
+    display: none;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    animation: fade-in var(--theme-transition-time) linear;
+    visibility: hidden;
+    /* Stays visible underneath until the new picture has faded in on top */
+    transition: visibility 0s linear var(--theme-transition-time);
   }
 
-  .portrait :global(.portrait-dark),
-  :global(:root[data-theme='dark']) .portrait :global(.portrait-light) {
-    display: none;
+  .portrait.ready :global(img) {
+    display: block;
   }
 
+  /* Active picture */
+  :global(:root:not([data-theme='dark'])) .portrait :global(.portrait-light),
   :global(:root[data-theme='dark']) .portrait :global(.portrait-dark) {
     display: block;
+    z-index: 1;
+    visibility: visible;
+    transition: none;
+    animation: fade-in var(--theme-transition-time) linear;
   }
 
   .text :global(h1) {
