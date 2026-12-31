@@ -1,0 +1,66 @@
+---
+import { site } from '../../site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="content">
+    <div>
+      <a href="/imprint/">Imprint</a>
+    </div>
+    <div>
+      <span class="no-break">© {year} {site.title}. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-s);
+    padding: 0 var(--space-l) var(--space-xs);
+    border-top: 1px solid var(--border-regular);
+    font-size: var(--font-size-xs);
+  }
+
+  .content {
+    width: 100%;
+    max-width: var(--content-width);
+  }
+
+  .content > * {
+    text-align: center;
+    margin-top: var(--space-xs);
+  }
+
+  .no-break {
+    display: inline-block;
+  }
+
+  a:hover,
+  a:active {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 425px) {
+    .content {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .content > * {
+      flex: 1 1 100%;
+    }
+
+    .content > :first-child {
+      text-align: left;
+    }
+
+    .content > :last-child {
+      text-align: end;
+    }
+  }
+</style>

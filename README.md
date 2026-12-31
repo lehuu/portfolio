@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Phuoc Le Logo" src="public/favicon.png" width="60" />
+  <img alt="Phuoc Le Logo" src="src/icons/favicon.png" width="60" />
 </p>
 <h1 align="center">
   bytecruncher.com
@@ -20,7 +20,7 @@ You may fork this repo. But please give me proper credit by linking back to my s
 
 1.  **Install Dependencies**
 
-    Install [Bun](https://bun.sh/) and Node.js 22 or newer, then install the dependencies
+    Install [Bun](https://bun.sh/) and Node.js 22.23.4 or newer, then install the dependencies
 
     ```shell
     bun install

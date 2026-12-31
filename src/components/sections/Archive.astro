@@ -1,0 +1,58 @@
+---
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { ArchiveProject } from '../../types';
+import { byMostRecent, extractProjectLink } from '../../utils';
+import SectionContainer from '../SectionContainer.astro';
+import ProjectArchive from './ProjectArchive.svelte';
+
+const entries = await getCollection('projects');
+const currentYear = new Date().getUTCFullYear();
+
+const projects: ArchiveProject[] = await Promise.all(
+  entries
+    .sort((a, b) => byMostRecent(a.data, b.data))
+    .map(async ({ id, data, rendered }) => {
+      // Svelte cannot use Astro's <Image>, so the optimized variants are generated here
+      const image =
+        data.picture &&
+        (await getImage({
+          src: data.picture,
+          widths: [400, 800],
+          sizes: '(min-width: 768px) 500px, 100vw',
+        }));
+
+      return {
+        id,
+        name: data.name,
+        company: data.company,
+        year: data.endDate?.getUTCFullYear() ?? currentYear,
+        techstack: data.techstack,
+        links: data.links,
+        url: extractProjectLink(data.links) ?? undefined,
+        descriptionHtml: rendered?.html ?? '',
+        image: image && {
+          src: image.src,
+          srcset: image.srcSet.attribute,
+          sizes: image.attributes.sizes,
+          width: image.attributes.width,
+          height: image.attributes.height,
+        },
+      };
+    })
+);
+---
+
+<SectionContainer navId="projects" class="archive">
+  <ProjectArchive client:visible projects={projects} />
+</SectionContainer>
+
+<style>
+  /* Element selector outranks the margin set inside SectionContainer */
+  section.archive {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: var(--space-xxxl);
+  }
+</style>

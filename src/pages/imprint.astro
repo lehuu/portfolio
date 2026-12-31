@@ -1,11 +1,17 @@
 ---
+import { getEntry, render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import { Content as Imprint } from '../content/imprint/index.md';
+
+const entry = await getEntry('imprint', 'index');
+if (!entry) {
+  throw new Error('Missing src/content/imprint/index.md');
+}
+const { Content } = await render(entry);
 ---
 
 <Layout title="Imprint">
-  <section>
-    <Imprint />
+  <section class="prose">
+    <Content />
   </section>
 </Layout>
 

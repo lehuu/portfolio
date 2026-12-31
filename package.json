@@ -4,6 +4,7 @@
   "private": true,
   "description": "portfolio",
   "author": "Phuoc Le",
+  "packageManager": "bun@1.5.0",
   "keywords": [
     "astro",
     "svelte"
@@ -11,17 +12,19 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro check && astro build",
+    "build": "bun run type-check && astro build",
     "preview": "astro preview",
-    "type-check": "astro check",
+    "type-check": "astro check && svelte-check --tsconfig ./tsconfig.json",
     "test": "bun run type-check"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "prettier": "^2.5.1",
+    "svelte-check": "^4",
     "typescript": "^6"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/svelte": "^9.1.7",
     "astro": "^7.5.6",
     "svelte": "^5.64.0"

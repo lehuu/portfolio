@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import IconLink from '../IconLink.svelte';
+
+const intro = await getEntry('intro', 'index');
+if (!intro) {
+  throw new Error('Missing src/content/intro/index.md');
+}
+const { Content } = await render(intro);
+const { pictures, links } = intro.data;
+
+const alt = 'Portrait of Phuoc Le';
+const widths = [200, 400, 800];
+const sizes = '(min-width: 667px) 400px, 60vw';
+---
+
+<section class="intro" data-nav-section="">
+  <div class="image-container" aria-hidden="true">
+    <div class="color-ring blur"></div>
+    <div class="color-ring outline"></div>
+    <div class="portrait">
+      <!-- Only the active theme's picture is displayed, and hidden lazy images are never downloaded -->
+      <Image src={pictures.light} class="portrait-light" {alt} {widths} {sizes} loading="lazy" />
+      <Image src={pictures.dark} class="portrait-dark" {alt} {widths} {sizes} loading="lazy" />
+    </div>
+  </div>
+
+  <div class="text prose">
+    <Content />
+  </div>
+
+  <div class="links">
+    {links.map((link) => <IconLink type={link.type} link={link.link} size="xl" />)}
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-m);
+    min-height: calc(100vh - var(--space-xl) * 4);
+    margin-top: var(--space-s);
+  }
+
+  .image-container {
+    position: relative;
+    z-index: -10;
+    margin-bottom: var(--space-xl);
+    user-select: none;
+    --ring-size: 6px;
+  }
+
+  .color-ring {
+    position: absolute;
+    top: calc(-1 * var(--ring-size));
+    left: calc(-1 * var(--ring-size));
+    width: calc(100% + var(--ring-size) * 2);
+    height: calc(100% + var(--ring-size) * 2);
+    border-radius: 50%;
+    rotate: -45deg;
+    animation: rotate 12s linear infinite;
+    background-image:
+      radial-gradient(circle farthest-side at 100% 100%, #f24c52, rgba(242, 76, 82, 0)),
+      radial-gradient(circle farthest-side at 0 100%, #14a9f0, rgba(20, 169, 240, 0)),
+      radial-gradient(circle farthest-side at 0 0, #873bf5, rgba(135, 59, 245, 0)),
+      radial-gradient(circle farthest-side at 100% 0, #cb3688, rgba(203, 54, 136, 0));
+  }
+
+  .blur {
+    filter: blur(25px);
+  }
+
+  .outline {
+    border: 1px solid #ffffff;
+    opacity: 0.25;
+  }
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .color-ring {
+      animation: none;
+    }
+  }
+
+  .portrait {
+    position: relative;
+    overflow: hidden;
+    width: clamp(100px, 60vw, 400px);
+    height: clamp(100px, 60vw, 400px);
+    max-width: 40vh;
+    max-height: 40vh;
+    border-radius: 50%;
+    /* Workaround for Safari ignoring overflow on rounded corners */
+    mask-image: radial-gradient(white, black);
+  }
+
+  .portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: fade-in var(--theme-transition-time) linear;
+  }
+
+  .portrait :global(.portrait-dark),
+  :global(:root[data-theme='dark']) .portrait :global(.portrait-light) {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .portrait :global(.portrait-dark) {
+    display: block;
+  }
+
+  .text :global(h1) {
+    font-size: clamp(25px, 6vw, 40px);
+    text-align: center;
+  }
+
+  .text :global(h2) {
+    font-size: clamp(35px, 7vw, 50px);
+    text-align: center;
+  }
+
+  .text :global(p) {
+    text-align: center;
+    margin: var(--space-m) 0;
+    white-space: pre-wrap;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xl);
+  }
+
+  @media (min-width: 320px) {
+    .image-container {
+      --ring-size: 12px;
+    }
+  }
+
+  @media (min-width: 425px) {
+    .image-container {
+      --ring-size: 15px;
+    }
+  }
+</style>

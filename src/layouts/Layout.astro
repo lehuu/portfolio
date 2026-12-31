@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
 import { site } from '../site';
+import getSiteIcon from '../utils/getSiteIcon';
 
 interface Props {
   title?: string;
@@ -10,6 +13,7 @@ const { title } = Astro.props;
 const pageTitle = title ? `${site.title} - ${title}` : site.title;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(site.image, Astro.site);
+const [faviconUrl, appleTouchIconUrl] = await Promise.all([getSiteIcon(48), getSiteIcon(180)]);
 ---
 
 <!doctype html>
@@ -19,7 +23,10 @@ const imageUrl = new URL(site.image, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href={faviconUrl} />
+    <link rel="apple-touch-icon" sizes="180x180" href={appleTouchIconUrl} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content={site.themeColor} />
     <meta name="description" content={site.description} />
 
     <meta property="og:title" content={site.title} />
@@ -35,14 +42,18 @@ const imageUrl = new URL(site.image, Astro.site);
 
     <!-- Runs before first paint so dark mode does not flash -->
     <script is:inline>
-      const savedTheme = localStorage.getItem('theme');
+      // Fall back to the key the Gatsby site stored the theme under
+      const savedTheme = localStorage.getItem('theme') ?? localStorage.getItem('theme-ui-color-mode');
       const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = savedTheme ?? (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme =
+        savedTheme ? (savedTheme === 'dark' ? 'dark' : 'light') : prefersDark ? 'dark' : 'light';
     </script>
   </head>
   <body>
+    <Header />
     <main>
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

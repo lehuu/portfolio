@@ -7,6 +7,9 @@
   --overlay: hsla(0, 0%, 0%, 0.4);
   --border-bold: hsl(0, 0%, 78%);
   --border-regular: hsla(0, 0%, 78%, 0.5);
+  --theme-switch-bg: hsla(0, 0%, 87%, 0.75);
+  --theme-switch-icon: #ffaa00;
+  --theme-switch-hover-bg: hsla(0, 0%, 80%, 0.75);
 
   --space-xs: 8px;
   --space-s: 12px;
@@ -40,6 +43,9 @@
   --accent: #74caf9;
   --hover-bg: hsla(0, 0%, 100%, 0.1);
   --overlay: hsla(0, 0%, 0%, 0.6);
+  --theme-switch-bg: hsla(0, 0%, 100%, 0.75);
+  --theme-switch-icon: #3a5d74;
+  --theme-switch-hover-bg: hsla(0, 0%, 85%, 0.75);
 }
 
 *,
@@ -78,6 +84,11 @@ html {
     background-color var(--theme-transition-time) linear;
 }
 
+/* Set while the mobile menu is open */
+html.no-scroll {
+  overflow: hidden;
+}
+
 body {
   min-height: 100%;
   overflow-x: hidden;
@@ -92,6 +103,7 @@ body {
 }
 
 main {
+  flex: 1 0 auto;
   width: 100%;
   max-width: var(--main-width);
   margin-top: var(--space-xxxl);
@@ -99,16 +111,63 @@ main {
 }
 
 h1,
-h2 {
+h2,
+h3,
+h4 {
   color: var(--text-strong);
+  transition: color var(--theme-transition-time) linear;
 }
 
 a {
-  color: var(--accent);
+  color: inherit;
   text-decoration: none;
 }
 
-a:hover,
-a:active {
+/* Links rendered from Markdown */
+.prose a {
+  color: var(--accent);
+}
+
+.prose a:hover,
+.prose a:active,
+.prose a:focus-visible {
   text-decoration: underline;
+}
+
+/* Link with a rounded highlight behind it on hover and focus */
+.pill-link {
+  position: relative;
+  transition: color var(--theme-transition-time) linear;
+}
+
+.pill-link:focus-visible {
+  outline: none;
+}
+
+.pill-link:hover::before,
+.pill-link:active::before,
+.pill-link:focus-visible::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--space-xs)) calc(-1 * var(--space-m));
+  border-radius: var(--radius);
+  background: var(--hover-bg);
+}
+
+/* Inline list separated by bullets */
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-size-s);
+}
+
+.tech-list > li:not(:last-child)::after {
+  content: '\2022';
+  opacity: 0.75;
+  margin: 0 var(--space-s);
+}
+
+svg {
+  display: block;
 }

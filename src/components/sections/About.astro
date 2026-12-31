@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from 'astro:content';
+import SectionContainer from '../SectionContainer.astro';
+import SectionHeader from '../SectionHeader.svelte';
+
+const about = await getEntry('about', 'index');
+if (!about) {
+  throw new Error('Missing src/content/about/index.md');
+}
+const { Content } = await render(about);
+---
+
+<SectionContainer id="about">
+  <SectionHeader title="About Me" />
+  <div class="text prose">
+    <Content />
+  </div>
+</SectionContainer>
+
+<style>
+  .text {
+    text-align: center;
+  }
+
+  .text > :global(p:not(:last-child)) {
+    margin-bottom: var(--space-l);
+  }
+</style>

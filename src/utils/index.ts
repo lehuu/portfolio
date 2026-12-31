@@ -1,3 +1,3 @@
-// eslint-disable-next-line import/prefer-default-export
-export { default as translateMonth } from './translateMonth';
+export { default as byMostRecent } from './byMostRecent';
 export { default as extractProjectLink } from './extractProjectLink';
+export { default as formatMonthYear } from './formatMonthYear';

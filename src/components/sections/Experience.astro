@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import type { Job } from '../../types';
+import { byMostRecent, formatMonthYear } from '../../utils';
+import SectionContainer from '../SectionContainer.astro';
+import SectionHeader from '../SectionHeader.svelte';
+import ExperienceTabs from './ExperienceTabs.svelte';
+
+const entries = await getCollection('experience');
+
+const jobs: Job[] = entries
+  .sort((a, b) => byMostRecent(a.data, b.data))
+  .map(({ id, data, rendered }) => ({
+    id,
+    title: data.title,
+    company: data.company,
+    url: data.url,
+    consultancy: data.consultancy,
+    consultancyUrl: data.consultancyUrl,
+    start: { iso: data.startDate.toISOString(), label: formatMonthYear(data.startDate) },
+    end: data.endDate && {
+      iso: data.endDate.toISOString(),
+      label: formatMonthYear(data.endDate),
+    },
+    tasksHtml: rendered?.html ?? '',
+  }));
+---
+
+<SectionContainer id="experience">
+  <SectionHeader title="Experience" />
+  <ExperienceTabs client:visible jobs={jobs} />
+</SectionContainer>

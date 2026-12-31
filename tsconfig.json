@@ -15,5 +15,5 @@
     }
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["node_modules", "dist", "legacy"]
+  "exclude": ["node_modules", "dist"]
 }

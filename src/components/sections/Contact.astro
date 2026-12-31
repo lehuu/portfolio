@@ -1,0 +1,46 @@
+---
+import { getEntry, render } from 'astro:content';
+import SectionContainer from '../SectionContainer.astro';
+import SectionHeader from '../SectionHeader.svelte';
+
+const contact = await getEntry('contact', 'index');
+if (!contact) {
+  throw new Error('Missing src/content/contact/index.md');
+}
+const { Content } = await render(contact);
+---
+
+<SectionContainer id="contact">
+  <SectionHeader title="Contact" />
+  <div class="text prose">
+    <Content />
+  </div>
+</SectionContainer>
+
+<style>
+  .text {
+    text-align: center;
+  }
+
+  .text > :global(p:not(:last-child)) {
+    margin-bottom: var(--space-xl);
+  }
+
+  .text :global(a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: var(--space-xs);
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 425px) {
+    .text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .text > :global(p) {
+      max-width: 550px;
+    }
+  }
+</style>

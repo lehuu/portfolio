@@ -1,0 +1,72 @@
+---
+import { getEntry } from 'astro:content';
+import { site } from '../../site';
+import type { NavItem } from '../../types';
+import Navigation from './Navigation.svelte';
+
+const resume = await getEntry('resume', 'index');
+if (!resume) {
+  throw new Error('Missing src/content/resume/index.md');
+}
+
+const navItems: NavItem[] = [
+  { label: 'About', id: 'about' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Contact', id: 'contact' },
+];
+---
+
+<header class="header">
+  <nav class="nav" aria-label="Main">
+    <div class="title-wrapper">
+      <a class="pill-link title" href="/">{site.title}</a>
+    </div>
+    <Navigation client:idle items={navItems} resumeUrl={resume.data.link} />
+  </nav>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    z-index: 500;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid var(--border-regular);
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.95;
+    background-color: var(--background);
+    transition: background-color var(--theme-transition-time) linear;
+  }
+
+  .nav {
+    position: relative;
+    /* Keeps link hover highlights above the header background */
+    isolation: isolate;
+    width: 100%;
+    max-width: var(--content-width);
+    padding: var(--space-m) var(--space-l);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .title {
+    color: var(--text-strong);
+    font-size: var(--font-size-l);
+    font-weight: 700;
+  }
+
+  @media (min-width: 768px) {
+    .title-wrapper {
+      flex: 1 1 100%;
+    }
+  }
+</style>

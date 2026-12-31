@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'section'> {
+  // Anchor target for navigation links
+  id?: string;
+  // Navigation item to highlight while this section is in view. Defaults to `id`.
+  navId?: string;
+}
+
+const { id, navId = id ?? '', class: className, ...attributes } = Astro.props;
+---
+
+<section id={id} class:list={['section', className]} data-nav-section={navId} {...attributes}>
+  <slot />
+</section>
+
+<style>
+  .section {
+    position: relative;
+    margin: var(--space-section) 0;
+    /* Keeps the heading clear of the fixed header when jumping to an anchor */
+    scroll-margin-top: 100px;
+  }
+</style>

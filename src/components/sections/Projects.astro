@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import { extractProjectLink } from '../../utils';
+import SectionContainer from '../SectionContainer.astro';
+import SectionHeader from '../SectionHeader.svelte';
+import ProjectCard from './ProjectCard.astro';
+
+const projects = await getCollection(
+  'projects',
+  ({ data }) => data.featured !== undefined && data.picture !== undefined
+);
+projects.sort((a, b) => (a.data.featured ?? 0) - (b.data.featured ?? 0));
+---
+
+<SectionContainer id="projects" class="projects">
+  <SectionHeader title="Featured Projects" />
+  <div class="cards">
+    {
+      projects.map(({ data, rendered }, index) =>
+        data.picture ? (
+          <ProjectCard
+            name={data.name}
+            descriptionHtml={rendered?.html ?? ''}
+            techstack={data.techstack}
+            links={data.links}
+            url={extractProjectLink(data.links) ?? undefined}
+            image={data.picture}
+            imagePosition={index % 2 === 0 ? 'right' : 'left'}
+          />
+        ) : null
+      )
+    }
+  </div>
+</SectionContainer>
+
+<style>
+  /* Element selector outranks the margin set inside SectionContainer */
+  section.projects {
+    margin-bottom: var(--space-xxxl);
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+</style>
