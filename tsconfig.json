@@ -6,16 +6,14 @@
       "@components": ["./src/components"],
       "@icons/*": ["./src/icons/*"],
       "@icons": ["./src/icons"],
-      "@pages/*": ["./src/pages/*"],
-      "@pages": ["./src/pages"],
+
       "@styles/*": ["./src/styles/*"],
       "@styles": ["./src/styles"],
-      "@hooks/*": ["./src/hooks/*"],
-      "@hooks": ["./src/hooks"],
+
       "@utils/*": ["./src/utils/*"],
       "@utils": ["./src/utils"]
     }
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules", "dist", "legacy"]
 }

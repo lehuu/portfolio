@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Content as Imprint } from '../content/imprint/index.md';
+---
+
+<Layout title="Imprint">
+  <section>
+    <Imprint />
+  </section>
+</Layout>
+
+<style>
+  section {
+    max-width: calc(var(--content-width) - var(--space-l) * 2);
+    margin-inline: auto;
+  }
+
+  section :global(p) {
+    white-space: pre-wrap;
+    margin-bottom: var(--space-m);
+  }
+
+  section :global(h1) {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-m);
+  }
+
+  section :global(h2) {
+    font-size: var(--font-size-l);
+    margin-bottom: var(--space-xs);
+  }
+</style>

@@ -1,15 +1,15 @@
 <p align="center">
-  <img alt="Phuoc Le Logo" src="src/icons/favicon.png" width="60" />
+  <img alt="Phuoc Le Logo" src="public/favicon.png" width="60" />
 </p>
 <h1 align="center">
   bytecruncher.com
 </h1>
 
 <p align="center">
-   <a href="https://bytecruncher.com" target="_blank">bytecruncher.com</a> is my personal website built with <a href="https://www.gatsbyjs.org/" target="_blank">Gatsby</a> and hosted with <a href="https://www.ionos.com/" target="_blank">Ionos</a>
+   <a href="https://bytecruncher.com" target="_blank">bytecruncher.com</a> is my personal website built with <a href="https://astro.build/" target="_blank">Astro</a> and <a href="https://svelte.dev/" target="_blank">Svelte</a> and hosted with <a href="https://www.ionos.com/" target="_blank">Ionos</a>
 </p>
 
-![demo](static/og.jpg)
+![demo](public/og.jpg)
 
 ## 📌 Forking this repo
 
@@ -20,10 +20,10 @@ You may fork this repo. But please give me proper credit by linking back to my s
 
 1.  **Install Dependencies**
 
-    First, install the node dependencies
+    Install [Bun](https://bun.sh/) and Node.js 22 or newer, then install the dependencies
 
     ```shell
-    npm install
+    bun install
     ```
 
 2.  **Start developing.**
@@ -31,42 +31,34 @@ You may fork this repo. But please give me proper credit by linking back to my s
     Navigate into your new site’s directory and start it up.
 
     ```shell
-    npm run develop
+    bun run dev
     ```
 
 3.  **Open the code and start customizing!**
 
-    Your site is now running at http://localhost:8000!
+    Your site is now running at http://localhost:4321!
 
 4.  **Learn more**
 
-    - [Documentation](https://www.gatsbyjs.com/docs/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
+    - [Astro documentation](https://docs.astro.build/)
 
-    - [Tutorials](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Guides](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [API Reference](https://www.gatsbyjs.com/docs/api-reference/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Plugin Library](https://www.gatsbyjs.com/plugins?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Cheat Sheet](https://www.gatsbyjs.com/docs/cheat-sheet/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
+    - [Svelte documentation](https://svelte.dev/docs)
 
 ## 🔨 Deploy Production Code
 
 1. Generate a full static production build
 
    ```sh
-   npm run build
+   bun run build
    ```
 
 2. Preview the site as it will appear once deployed
 
    ```sh
-   npm run serve
+   bun run preview
    ```
 
-3. Deploy the static site to your webserver by copying the contents of the `public` folder to your server.
+3. Deploy the static site to your webserver by copying the contents of the `dist` folder to your server.
 
 ## 📚 Which Emoji to Use for the commit messages?
 
