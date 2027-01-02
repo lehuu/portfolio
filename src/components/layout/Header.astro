@@ -3,7 +3,6 @@ import { getEntry } from 'astro:content';
 import { site } from '../../site';
 import type { NavItem } from '../../types';
 import Navigation from './Navigation.svelte';
-import ThemeSwitch from './ThemeSwitch.svelte';
 
 const resume = await getEntry('resume', 'index');
 if (!resume) {
@@ -26,11 +25,6 @@ const navItems: NavItem[] = [
     <Navigation client:idle items={navItems} resumeUrl={resume.data.link} />
   </nav>
 </header>
-
-<!-- Outside the fixed header so it scrolls away with the page. On mobile the switch is in the slide-in menu. -->
-<div class="desktop-theme-switch">
-  <ThemeSwitch client:idle />
-</div>
 
 <style>
   .header {
@@ -78,16 +72,6 @@ const navItems: NavItem[] = [
   @media (--tablet) {
     .title-wrapper {
       flex: 1 1 100%;
-    }
-
-    /* Positioned against the top of the page, so it scrolls with the content */
-    .desktop-theme-switch {
-      display: block;
-      position: absolute;
-      z-index: 1;
-      top: calc(var(--header-height) + var(--space-m));
-      left: 50%;
-      transform: translateX(-50%);
     }
   }
 </style>

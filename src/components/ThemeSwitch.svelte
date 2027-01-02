@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import moonIcon from '../../icons/moon.svg?raw';
-  import sunIcon from '../../icons/sun.svg?raw';
+  import moonIcon from '../icons/moon.svg?raw';
+  import sunIcon from '../icons/sun.svg?raw';
 
   // On means dark. The knob position and icons are drawn from <html data-theme>,
   // which an inline script sets before first paint, so the toggle never renders in
