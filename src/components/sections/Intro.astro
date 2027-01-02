@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import IconLink from '../IconLink.svelte';
+import ThemeSwitch from '../ThemeSwitch.svelte';
 
 const intro = await getEntry('intro', 'index');
 if (!intro) {
@@ -35,6 +36,9 @@ const sizes = `(min-width: ${Math.ceil(portraitMaxWidth / 0.6)}px) ${portraitMax
   <div class="links">
     {links.map((link) => <IconLink type={link.type} link={link.link} size="xl" />)}
   </div>
+  <div class="switch">
+    <ThemeSwitch client:idle />
+  </div>
 </section>
 
 <script>
@@ -62,6 +66,10 @@ const sizes = `(min-width: ${Math.ceil(portraitMaxWidth / 0.6)}px) ${portraitMax
     gap: var(--space-m);
     min-height: calc(100vh - var(--space-xl) * 4);
     margin-top: var(--space-s);
+  }
+
+  .switch {
+      margin-top: var(--space-s);
   }
 
   .image-container {

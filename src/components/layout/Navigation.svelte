@@ -3,7 +3,6 @@
   import closeIcon from '../../icons/close.svg?raw';
   import hamburgerIcon from '../../icons/hamburger.svg?raw';
   import type { NavItem } from '../../types';
-  import ThemeSwitch from './ThemeSwitch.svelte';
 
   interface Props {
     items: NavItem[];
@@ -123,9 +122,6 @@
     {@render navLinks()}
   </ul>
   <a class="pill-link resume" href={resumeUrl} target="_blank">Résumé</a>
-  <div class="slide-in-theme-switch">
-    <ThemeSwitch />
-  </div>
 </aside>
 
 <style>
@@ -266,12 +262,6 @@
   .slide-in-links li {
     margin-bottom: var(--space-xl);
     text-align: center;
-  }
-
-  .slide-in-theme-switch {
-    position: absolute;
-    top: var(--space-m);
-    left: var(--space-xl);
   }
 
   @media (--tablet) {
