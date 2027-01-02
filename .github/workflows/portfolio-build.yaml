@@ -27,6 +27,17 @@ jobs:
         with:
           submodules: 'recursive'
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Build Bun assets
+        env:
+          CI: true
+          SITE_URL: ${{ inputs.site-url }}
+        run: |
+          bun install
+          bun run build
+
 # Please do not touch the following action
       - name: Store deployment content
         uses: ionos-deploy-now/artifact-action@v1
